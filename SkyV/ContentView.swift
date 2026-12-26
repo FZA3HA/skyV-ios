@@ -158,7 +158,7 @@ struct ContentView: View {
                     .foregroundColor(pal.text)
                     .autocapitalization(.none)
                     .keyboardType(.URL)
-                    .onChange(of: urlText) { _, new in scheduleProbe(new) }
+                    .onChange(of: urlText) { new in scheduleProbe(new) }
                 Button(action: performInputAction) {
                     Text(mode == .convert ? s("تصفح", "Browse") : s("لصق", "Paste"))
                         .font(.system(size: 14, weight: .bold)).foregroundColor(pal.onAccent)

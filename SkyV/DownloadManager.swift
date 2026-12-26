@@ -129,7 +129,10 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
 
     func resume(_ task: TaskItem) {
-        guard task.state == .paused || (if case .error = task.state { true } else { false }) else { return }
+        switch task.state {
+        case .paused, .error: break
+        default: return
+        }
         task.state = .queued
         task.pauseRequested = false
         task.cancelRequested = false
@@ -249,7 +252,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
               let item = tasks.first(where: { $0.downloadTask === dt }) else { return }
         if let error = error {
             let ns = error as NSError
-            if let data = ns.userInfo[URLSessionDownloadTaskResumeData] as? Data {
+            if let data = ns.userInfo["NSURLSessionDownloadTaskResumeData"] as? Data {
                 let path = resumePath(for: item)
                 try? data.write(to: path)
                 item.resumeDataPath = path
